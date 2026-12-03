@@ -9,3 +9,7 @@ autoload -Uz compinit && compinit
 source <(fzf --zsh)
 
 source <(COMPLETE=zsh jj)
+
+[[ -f "$HOME/.config/aoc/env" ]] && source "$HOME/.config/aoc/env"
+
+export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1
