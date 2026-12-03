@@ -7,6 +7,10 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -15,6 +19,7 @@
       systems,
       determinate,
       darwin,
+      home-manager,
       ...
     }:
     {
@@ -25,9 +30,21 @@
       darwinConfigurations.mihail-mbp = darwin.lib.darwinSystem {
         modules = [
           determinate.darwinModules.default
+          home-manager.darwinModules.default
           {
-            nixpkgs.hostPlatform = "aarch64-darwin";
             system.stateVersion = 7;
+            nixpkgs.hostPlatform = "aarch64-darwin";
+
+            users.users.mihail.home = "/Users/mihail";
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.mihail = {
+              home.stateVersion = "26.11";
+              programs.direnv = {
+                enable = true;
+                nix-direnv.enable = true;
+              };
+            };
           }
         ];
       };
