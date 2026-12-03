@@ -56,15 +56,12 @@
               user = "mihail";
               brews = [
                 "colima"
-                "docker"
-                "docker-buildx"
                 "gh"
                 "git"
                 "hf"
                 "opencode"
                 "openconnect"
                 "qemu"
-                "tea"
                 "uv"
               ];
               casks = [
