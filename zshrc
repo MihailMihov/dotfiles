@@ -12,6 +12,4 @@ source <(COMPLETE=zsh jj)
 
 source <(direnv hook zsh)
 
-[[ -f "$HOME/.config/aoc/env" ]] && source "$HOME/.config/aoc/env"
-
 export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1
