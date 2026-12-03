@@ -30,21 +30,61 @@
       darwinConfigurations.mihail-mbp = darwin.lib.darwinSystem {
         modules = [
           determinate.darwinModules.default
+
           home-manager.darwinModules.default
+
           {
             system.stateVersion = 7;
-            nixpkgs.hostPlatform = "aarch64-darwin";
+
+            nixpkgs = {
+              hostPlatform = "aarch64-darwin";
+              config.allowUnfree = true;
+            };
 
             users.users.mihail.home = "/Users/mihail";
+
+            homebrew = {
+              enable = true;
+              user = "mihail";
+              brews = [
+                "colima"
+                "docker"
+                "docker-buildx"
+                "gh"
+                "git"
+                "hf"
+                "lua-language-server"
+                "neovim"
+                "opencode"
+                "openconnect"
+                "qemu"
+                "tea"
+                "tree-sitter-cli"
+                "uv"
+              ];
+              casks = [
+                {
+                  name = "streetpea/streetpea/chiaki-ng";
+                  trusted = true;
+                }
+                "chatgpt"
+                "codex"
+                "crossover"
+                "firefox"
+                "ghostty"
+                "prismlauncher"
+                "spotify"
+                "stremio"
+                "utm"
+              ];
+              taps = [ "streetpea/streetpea" ];
+              onActivation.cleanup = "zap";
+            };
+
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.mihail = {
-              home.stateVersion = "26.11";
-              programs.direnv = {
-                enable = true;
-                nix-direnv.enable = true;
-              };
-            };
+            home-manager.backupFileExtension = "bak";
+            home-manager.users.mihail = import ./home.nix;
           }
         ];
       };
