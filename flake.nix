@@ -3,6 +3,14 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     systems.url = "github:nix-systems/default/main";
     determinate.url = "github:DeterminateSystems/determinate/main";
+    neovim-nightly-overlay = {
+      url = "github:nix-community/neovim-nightly-overlay/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-wrapper-modules = {
+      url = "github:nix-community/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,7 +22,7 @@
   };
 
   outputs =
-    {
+    inputs@{
       nixpkgs,
       systems,
       determinate,
@@ -53,13 +61,10 @@
                 "gh"
                 "git"
                 "hf"
-                "lua-language-server"
-                "neovim"
                 "opencode"
                 "openconnect"
                 "qemu"
                 "tea"
-                "tree-sitter-cli"
                 "uv"
               ];
               casks = [
@@ -83,7 +88,7 @@
 
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "bak";
+            home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.mihail = import ./home.nix;
           }
         ];

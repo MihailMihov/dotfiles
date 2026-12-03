@@ -1,10 +1,19 @@
-{ config, ... }:
+{ config, pkgs, inputs, ... }:
 {
+  imports = [ inputs.nix-wrapper-modules.homeModules.neovim ];
+
   home.stateVersion = "26.11";
 
   home.file.iCloud.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs";
 
   xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/repos/config/nvim";
+
+  wrappers.neovim = {
+    enable = true;
+    package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    specs.treesitter = [ (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [ p.haskell ])) ];
+    runtimePkgs = [ pkgs.lua-language-server ];
+  };
 
   programs.zsh = {
     enable = true;
