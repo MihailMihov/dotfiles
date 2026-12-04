@@ -55,6 +55,11 @@
               config.allowUnfree = true;
             };
 
+            security.pam.services.sudo_local = {
+              touchIdAuth = true;
+              reattach = true;
+            };
+
             users.users.mihail.home = "/Users/mihail";
 
             homebrew = {
