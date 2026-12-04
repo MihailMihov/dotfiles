@@ -16,7 +16,10 @@
 
   xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/repos/config/nvim";
 
-  home.packages = [ pkgs.lima ];
+  home.packages = with pkgs; [
+    lima
+    openconnect
+  ];
 
   wrappers.neovim = {
     enable = true;

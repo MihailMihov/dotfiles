@@ -60,9 +60,6 @@
             homebrew = {
               enable = true;
               user = "mihail";
-              brews = [
-                "openconnect"
-              ];
               casks = [
                 {
                   name = "streetpea/streetpea/chiaki-ng";
