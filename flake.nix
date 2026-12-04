@@ -59,6 +59,7 @@
 
             homebrew = {
               enable = true;
+              enableZshIntegration = true;
               user = "mihail";
               casks = [
                 {

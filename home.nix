@@ -34,9 +34,6 @@
       size = 1000000000;
       save = 1000000000;
     };
-    profileExtra = ''
-      eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-    '';
   };
 
   programs.git = {
