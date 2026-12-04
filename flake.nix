@@ -44,6 +44,8 @@
           {
             system.stateVersion = 7;
 
+            determinateNix.customSettings.use-xdg-base-directories = true;
+
             nixpkgs = {
               hostPlatform = "aarch64-darwin";
               config.allowUnfree = true;
@@ -56,20 +58,15 @@
               user = "mihail";
               brews = [
                 "colima"
-                "gh"
-                "git"
-                "hf"
-                "opencode"
+                "docker"
+                "docker-buildx"
                 "openconnect"
-                "qemu"
-                "uv"
               ];
               casks = [
                 {
                   name = "streetpea/streetpea/chiaki-ng";
                   trusted = true;
                 }
-                "chatgpt"
                 "codex"
                 "crossover"
                 "firefox"

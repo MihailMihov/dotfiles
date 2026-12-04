@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   imports = [ inputs.nix-wrapper-modules.homeModules.neovim ];
 
@@ -26,13 +31,39 @@
     '';
   };
 
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Mihail Mihov";
+      email = "mihovmihailp@gmail.com";
+    };
+  };
+
+  programs.jujutsu = {
+    enable = true;
+    settings.user = {
+      name = "Mihail Mihov";
+      email = "mihovmihailp@gmail.com";
+    };
+  };
+
+  programs.gh.enable = true;
+
   programs.fzf.enable = true;
 
-  programs.jujutsu.enable = true;
+  programs.ripgrep.enable = true;
+
+  programs.fd.enable = true;
 
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
+  };
+
+  programs.ghostty = {
+    enable = true;
+    package = null;
+    settings.window-inherit-working-directory = false;
   };
 
   programs.tmux = {
@@ -50,6 +81,43 @@
         pr = "";
       };
       env.CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
+    };
+  };
+
+  programs.opencode = {
+    enable = true;
+    settings = {
+      model = "lily/Qwen3.8-Flash-Next";
+      small_model = "lily/Qwen3.8-Flash-Next";
+      compaction.auto = true;
+      provider.lily = {
+        npm = "@ai-sdk/openai-compatible";
+        name = "Lily (local)";
+        options = {
+          baseURL = "http://127.0.0.1:8000/v1";
+          apiKey = "local";
+          setCacheKey = true;
+          timeout = 1200000;
+          headerTimeout = 300000;
+          chunkTimeout = 300000;
+        };
+        models."Qwen3.8-Flash-Next" = {
+          name = "Qwen3.8 Flash Next (Lily local)";
+          tool_call = true;
+          interleaved.field = "reasoning_content";
+          modalities = {
+            input = [
+              "text"
+              "image"
+            ];
+            output = [ "text" ];
+          };
+          limit = {
+            context = 262144;
+            output = 32768;
+          };
+        };
+      };
     };
   };
 }
