@@ -68,7 +68,6 @@
                   name = "streetpea/streetpea/chiaki-ng";
                   trusted = true;
                 }
-                "codex"
                 "crossover"
                 "firefox"
                 "ghostty"
