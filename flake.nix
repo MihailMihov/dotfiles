@@ -20,7 +20,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     moodle-sync = {
-      url = "git+file:///Users/mihail/repos/moodle-sync";
+      url = "github:MihailMihov/moodle-sync/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

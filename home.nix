@@ -126,5 +126,25 @@
     };
   };
 
-  services.moodle-sync.enable = true;
+  services.moodle-sync = {
+    enable = true;
+    settings = {
+      site = "https://moodle.epfl.ch";
+      root = "~/Library/Mobile Documents/com~apple~CloudDocs/uni/epfl";
+      max_file_mb = 200;
+      skip = [
+        "CS-455"
+        "CS-550"
+        "COM-401"
+        "COM-407"
+        "github.com/LPD-EPFL/CS451-2020-project"
+      ];
+      hooks = [
+        [
+          pkgs.python3.interpreter
+          "${./moodle-sync/pocs.py}"
+        ]
+      ];
+    };
+  };
 }

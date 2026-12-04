@@ -205,17 +205,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1796346172,
-        "narHash": "sha256-cHitNeipydHUC6L595szu/dF0dgUj6xVUkXylkbuAdU=",
-        "ref": "refs/heads/main",
-        "rev": "17f237a577215676b054541e004092910b8f54ed",
-        "revCount": 7,
-        "type": "git",
-        "url": "file:///Users/mihail/repos/moodle-sync"
+        "lastModified": 1796406131,
+        "narHash": "sha256-ML0EUdMB6U08pWu8gRTD5DuETJOq39jotshgDlNtDXU=",
+        "owner": "MihailMihov",
+        "repo": "moodle-sync",
+        "rev": "593c91708e7db366edae0b619d4fad30bfb102d8",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///Users/mihail/repos/moodle-sync"
+        "owner": "MihailMihov",
+        "ref": "main",
+        "repo": "moodle-sync",
+        "type": "github"
       }
     },
     "neovim-nightly-overlay": {
