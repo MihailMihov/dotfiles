@@ -198,6 +198,26 @@
         "type": "github"
       }
     },
+    "moodle-sync": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796345976,
+        "narHash": "sha256-a2LOH6QTQBXmt8pQNN25OO5CO38QM9EqXGVJz9w25XI=",
+        "ref": "refs/heads/main",
+        "rev": "9eda8d24551145462067773876b0ad95d45b4240",
+        "revCount": 6,
+        "type": "git",
+        "url": "file:///Users/mihail/repos/moodle-sync"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///Users/mihail/repos/moodle-sync"
+      }
+    },
     "neovim-nightly-overlay": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -360,6 +380,7 @@
         "darwin": "darwin",
         "determinate": "determinate",
         "home-manager": "home-manager",
+        "moodle-sync": "moodle-sync",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nix-wrapper-modules": "nix-wrapper-modules",
         "nixpkgs": "nixpkgs_3",

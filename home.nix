@@ -5,7 +5,10 @@
   ...
 }:
 {
-  imports = [ inputs.nix-wrapper-modules.homeModules.neovim ];
+  imports = [
+    inputs.nix-wrapper-modules.homeModules.neovim
+    inputs.moodle-sync.homeModules.default
+  ];
 
   home.stateVersion = "26.11";
 
@@ -120,4 +123,6 @@
       };
     };
   };
+
+  services.moodle-sync.enable = true;
 }

@@ -19,6 +19,10 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    moodle-sync = {
+      url = "git+file:///Users/mihail/repos/moodle-sync";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
