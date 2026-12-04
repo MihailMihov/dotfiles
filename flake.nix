@@ -61,9 +61,6 @@
               enable = true;
               user = "mihail";
               brews = [
-                "colima"
-                "docker"
-                "docker-buildx"
                 "openconnect"
               ];
               casks = [
