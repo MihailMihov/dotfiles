@@ -61,6 +61,8 @@ in
   xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/repos/config/nvim";
 
   home.packages = with pkgs; [
+    google-cloud-sdk
+    gws
     lima
     openconnect
   ];
