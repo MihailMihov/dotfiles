@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    systems.url = "github:nix-systems/default/main";
     determinate.url = "github:DeterminateSystems/determinate/main";
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay/master";
@@ -32,14 +31,13 @@
   outputs =
     inputs@{
       nixpkgs,
-      systems,
       determinate,
       darwin,
       home-manager,
       ...
     }:
     {
-      formatter = nixpkgs.lib.genAttrs (import systems) (
+      formatter = nixpkgs.lib.genAttrs [ "aarch64-darwin" ] (
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
       );
 
