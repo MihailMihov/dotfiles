@@ -7,7 +7,9 @@
 }:
 let
   lily = "${config.home.homeDirectory}/lily-qwen4/target/release/lily";
-  llamaServer = lib.getExe' inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default "llama-server";
+  llamaServer =
+    lib.getExe' inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default
+      "llama-server";
   models = "${config.home.homeDirectory}/models";
   gguf = "${models}/Qwen4-35B-A3B-GGUF";
 
