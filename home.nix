@@ -134,6 +134,8 @@ in
     keyMode = "vi";
     terminal = "tmux-256color";
     clock24 = true;
+    focusEvents = true;
+    historyLimit = 100000;
   };
 
   programs.claude-code = {
