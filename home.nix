@@ -1,9 +1,53 @@
 {
   config,
+  lib,
   pkgs,
   inputs,
   ...
 }:
+let
+  lily = "${config.home.homeDirectory}/lily-qwen4/target/release/lily";
+  llamaServer = lib.getExe' inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default "llama-server";
+  models = "${config.home.homeDirectory}/models";
+  gguf = "${models}/Qwen4-35B-A3B-GGUF";
+
+  localModels = {
+    "Qwen4-35B-A3B" = {
+      name = "Qwen4 35B-A3B q8 (lily)";
+      cmd = "${lily} --model ${models}/Qwen4-35B-A3B-lily-q8 --bind 127.0.0.1:\${PORT} --max-seq 262144 --ngram-lock --mtp-drafts 1";
+      context = 262144;
+      image = true;
+    };
+    "Qwen4-35B-A3B-q4-xl" = {
+      name = "Qwen4 35B-A3B q4-xl (lily)";
+      cmd = "${lily} --model ${models}/Qwen4-35B-A3B-lily-q4-xl --bind 127.0.0.1:\${PORT} --max-seq 262144 --mtp-drafts 1";
+      context = 262144;
+      image = true;
+    };
+    "Qwen4-35B-A3B-gguf-q8_0" = {
+      name = "Qwen4 35B-A3B Q8_0 (llama.cpp)";
+      cmd = "${llamaServer} -m ${gguf}/Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp -md ${gguf}/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-draft-n-max 1 -ub 2048 -c 262144 --jinja --port \${PORT}";
+      context = 262144;
+    };
+    "Qwen4-35B-A3B-gguf-bf16" = {
+      name = "Qwen4 35B-A3B BF16 (llama.cpp)";
+      cmd = "${llamaServer} -m ${gguf}/Qwen4-35B-A3B-BF16.gguf --spec-type draft-mtp -md ${gguf}/mtp-Qwen4-35B-A3B-BF16.gguf --spec-draft-n-max 1 -ub 2048 -c 131072 --jinja --port \${PORT}";
+      context = 131072;
+    };
+    "Qwen3.8-Flash-Next" = {
+      name = "Qwen3.8 Flash Next q4-xl (lily)";
+      cmd = "${lily} --model ${models}/Qwen3.8-Flash-Next-lily-q4-xl --bind 127.0.0.1:\${PORT} --max-seq 262144";
+      context = 262144;
+      image = true;
+    };
+  };
+
+  llamaSwapConfig = (pkgs.formats.yaml { }).generate "llama-swap.yaml" {
+    models = builtins.mapAttrs (_: m: {
+      inherit (m) cmd;
+    }) localModels;
+  };
+in
 {
   imports = [
     inputs.nix-wrapper-modules.homeModules.neovim
@@ -20,6 +64,23 @@
     lima
     openconnect
   ];
+
+  launchd.agents.llama-swap = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        (lib.getExe pkgs.llama-swap)
+        "--config"
+        "${llamaSwapConfig}"
+        "--listen"
+        "127.0.0.1:8000"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/llama-swap.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/llama-swap.log";
+    };
+  };
 
   wrappers.neovim = {
     enable = true;
@@ -92,12 +153,11 @@
   programs.opencode = {
     enable = true;
     settings = {
-      model = "lily/Qwen3.8-Flash-Next";
-      small_model = "lily/Qwen3.8-Flash-Next";
-      compaction.auto = true;
+      model = "lily/Qwen4-35B-A3B";
+      websearch.provider = "exa";
       provider.lily = {
         npm = "@ai-sdk/openai-compatible";
-        name = "Lily (local)";
+        name = "Local models";
         options = {
           baseURL = "http://127.0.0.1:8000/v1";
           apiKey = "local";
@@ -106,22 +166,19 @@
           headerTimeout = 300000;
           chunkTimeout = 300000;
         };
-        models."Qwen3.8-Flash-Next" = {
-          name = "Qwen3.8 Flash Next (Lily local)";
+        models = builtins.mapAttrs (_: m: {
+          inherit (m) name;
           tool_call = true;
           interleaved.field = "reasoning_content";
           modalities = {
-            input = [
-              "text"
-              "image"
-            ];
+            input = [ "text" ] ++ lib.optional (m.image or false) "image";
             output = [ "text" ];
           };
           limit = {
-            context = 262144;
+            inherit (m) context;
             output = 32768;
           };
-        };
+        }) localModels;
       };
     };
   };
