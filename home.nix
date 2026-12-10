@@ -150,6 +150,10 @@ in
     };
   };
 
+  programs.antigravity-cli = {
+    enable = true;
+  };
+
   programs.opencode = {
     enable = true;
     settings = {
