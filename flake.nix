@@ -34,13 +34,20 @@
       determinate,
       darwin,
       home-manager,
+      nix-wrapper-modules,
       ...
     }:
+    let
+      neovimModule = nixpkgs.lib.modules.importApply ./neovim.nix inputs;
+    in
     {
       formatter = nixpkgs.lib.genAttrs [ "aarch64-darwin" ] (
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
       );
 
+      packages.aarch64-darwin.neovim = (nix-wrapper-modules.lib.evalModule neovimModule).config.wrap {
+        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+      };
       darwinConfigurations.mihail-mbp = darwin.lib.darwinSystem {
         modules = [
           determinate.darwinModules.default
@@ -88,7 +95,15 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.mihail = import ./home.nix;
+            home-manager.users.mihail = {
+              imports = [
+                ./home.nix
+                (nix-wrapper-modules.lib.getInstallModule {
+                  name = "neovim";
+                  value = neovimModule;
+                })
+              ];
+            };
           }
         ];
       };

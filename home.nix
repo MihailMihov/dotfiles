@@ -50,15 +50,12 @@ let
 in
 {
   imports = [
-    inputs.nix-wrapper-modules.homeModules.neovim
     inputs.moodle-sync.homeModules.default
   ];
 
   home.stateVersion = "26.11";
 
   home.file.iCloud.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs";
-
-  xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/repos/config/nvim";
 
   home.packages = with pkgs; [
     google-cloud-sdk
@@ -86,9 +83,7 @@ in
 
   wrappers.neovim = {
     enable = true;
-    package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    specs.treesitter = [ (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [ p.haskell ])) ];
-    runtimePkgs = [ pkgs.lua-language-server ];
+    settings.config_directory = "${config.home.homeDirectory}/repos/config/nvim";
   };
 
   programs.zsh = {
