@@ -6,7 +6,7 @@ vim.o.undofile = true
 
 vim.cmd.colorscheme('retrobox')
 
-vim.lsp.enable({ 'clangd', 'lua_ls', 'hls' })
+vim.lsp.enable({ 'clangd', 'lua_ls', 'hls', 'nixd' })
 
 local fmt_group = vim.api.nvim_create_augroup('LspFormat', { clear = true })
 vim.api.nvim_create_autocmd('LspAttach', {
