@@ -6,43 +6,7 @@
   ...
 }:
 let
-  lily = "${config.home.homeDirectory}/lily-qwen4/target/release/lily";
-  llamaServer =
-    lib.getExe' inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default
-      "llama-server";
-  models = "${config.home.homeDirectory}/models";
-  gguf = "${models}/Qwen4-35B-A3B-GGUF";
-
-  localModels = {
-    "Qwen4-35B-A3B" = {
-      name = "Qwen4 35B-A3B q8 (lily)";
-      cmd = "${lily} --model ${models}/Qwen4-35B-A3B-lily-q8 --bind 127.0.0.1:\${PORT} --max-seq 262144 --ngram-lock --mtp-drafts 1";
-      context = 262144;
-      image = true;
-    };
-    "Qwen4-35B-A3B-q4-xl" = {
-      name = "Qwen4 35B-A3B q4-xl (lily)";
-      cmd = "${lily} --model ${models}/Qwen4-35B-A3B-lily-q4-xl --bind 127.0.0.1:\${PORT} --max-seq 262144 --mtp-drafts 1";
-      context = 262144;
-      image = true;
-    };
-    "Qwen4-35B-A3B-gguf-q8_0" = {
-      name = "Qwen4 35B-A3B Q8_0 (llama.cpp)";
-      cmd = "${llamaServer} -m ${gguf}/Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp -md ${gguf}/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-draft-n-max 1 -ub 2048 -c 262144 --jinja --port \${PORT}";
-      context = 262144;
-    };
-    "Qwen4-35B-A3B-gguf-bf16" = {
-      name = "Qwen4 35B-A3B BF16 (llama.cpp)";
-      cmd = "${llamaServer} -m ${gguf}/Qwen4-35B-A3B-BF16.gguf --spec-type draft-mtp -md ${gguf}/mtp-Qwen4-35B-A3B-BF16.gguf --spec-draft-n-max 1 -ub 2048 -c 131072 --jinja --port \${PORT}";
-      context = 131072;
-    };
-    "Qwen3.8-Flash-Next" = {
-      name = "Qwen3.8 Flash Next q4-xl (lily)";
-      cmd = "${lily} --model ${models}/Qwen3.8-Flash-Next-lily-q4-xl --bind 127.0.0.1:\${PORT} --max-seq 262144";
-      context = 262144;
-      image = true;
-    };
-  };
+  localModels = { };
 
   llamaSwapConfig = (pkgs.formats.yaml { }).generate "llama-swap.yaml" {
     models = builtins.mapAttrs (_: m: {
@@ -160,7 +124,6 @@ in
   programs.opencode = {
     enable = true;
     settings = {
-      model = "lily/Qwen4-35B-A3B";
       websearch.provider = "exa";
       provider.lily = {
         npm = "@ai-sdk/openai-compatible";
