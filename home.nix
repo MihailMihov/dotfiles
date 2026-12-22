@@ -27,6 +27,7 @@ in
     google-cloud-sdk
     gws
     lima
+    tree
     openconnect
   ];
 
