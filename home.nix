@@ -6,17 +6,41 @@
   ...
 }:
 let
-  localModels = { };
-
-  llamaSwapConfig = (pkgs.formats.yaml { }).generate "llama-swap.yaml" {
-    models = builtins.mapAttrs (_: m: {
-      inherit (m) cmd;
-    }) localModels;
+  localModels = {
+    "Muse-Glimmer-1.5-30B-INT4" = {
+      name = "Muse Glimmer 1.5 30B (Splash)";
+      context = 1048576;
+      input = [
+        "text"
+        "image"
+        "video"
+      ];
+      efforts = [
+        "low"
+        "medium"
+        "high"
+        "xhigh"
+      ];
+    };
+    "NemoChonk-Nano-95B-MLX" = {
+      name = "Mistral 5 Nano 95B-A7B (oMLX)";
+      context = 1048576;
+      input = [
+        "text"
+        "image"
+      ];
+      efforts = [
+        "low"
+        "high"
+        "max"
+      ];
+    };
   };
 in
 {
   imports = [
     inputs.moodle-sync.homeModules.default
+    inputs.sops-nix.homeModules.default
   ];
 
   home.stateVersion = "26.11";
@@ -29,22 +53,28 @@ in
     lima
     tree
     openconnect
+    uv
   ];
 
-  launchd.agents.llama-swap = {
+  sops = {
+    defaultSopsFile = ./secrets.yaml;
+    age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
+    secrets.omlx_api_key = { };
+  };
+
+  launchd.agents.omlx = {
     enable = true;
     config = {
       ProgramArguments = [
-        (lib.getExe pkgs.llama-swap)
-        "--config"
-        "${llamaSwapConfig}"
-        "--listen"
-        "127.0.0.1:8000"
+        "${config.home.homeDirectory}/repos/omlx/venv/bin/omlx"
+        "serve"
+        "--model-dir"
+        "${config.home.homeDirectory}/models"
       ];
       RunAtLoad = true;
       KeepAlive = true;
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/llama-swap.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/llama-swap.log";
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/omlx.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/omlx.log";
     };
   };
 
@@ -126,23 +156,24 @@ in
     enable = true;
     settings = {
       websearch.provider = "exa";
-      provider.lily = {
+      provider.omlx = {
         npm = "@ai-sdk/openai-compatible";
         name = "Local models";
         options = {
           baseURL = "http://127.0.0.1:8000/v1";
-          apiKey = "local";
+          apiKey = "{file:${config.sops.secrets.omlx_api_key.path}}";
           setCacheKey = true;
-          timeout = 1200000;
-          headerTimeout = 300000;
-          chunkTimeout = 300000;
         };
         models = builtins.mapAttrs (_: m: {
           inherit (m) name;
           tool_call = true;
+          reasoning = true;
           interleaved.field = "reasoning_content";
+          variants = lib.genAttrs m.efforts (e: {
+            reasoningEffort = e;
+          });
           modalities = {
-            input = [ "text" ] ++ lib.optional (m.image or false) "image";
+            inherit (m) input;
             output = [ "text" ];
           };
           limit = {

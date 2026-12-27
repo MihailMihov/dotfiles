@@ -18,12 +18,12 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    moodle-sync = {
-      url = "github:MihailMihov/moodle-sync/main";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    llama-cpp = {
-      url = "github:ggml-org/llama.cpp";
+    moodle-sync = {
+      url = "github:MihailMihov/moodle-sync/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
