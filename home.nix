@@ -22,7 +22,7 @@ let
         "xhigh"
       ];
     };
-    "NemoChonk-Nano-95B-MLX" = {
+    "NemoChonk-Nano-95B-oQ4e-mtp" = {
       name = "Mistral 5 Nano 95B-A7B (oMLX)";
       context = 1048576;
       input = [
